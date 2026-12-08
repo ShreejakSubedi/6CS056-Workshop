@@ -4,7 +4,7 @@
             "command": "wsl.exe",
             "args": [
                 "/usr/bin/php8.3",
-                "/root/6CS056/temp-app/artisan",
+                "/mnt/c/Users/acer/OneDrive/Desktop/6CS056-Workshop-Workshop1/artisan",
                 "boost:mcp"
             ]
         }
