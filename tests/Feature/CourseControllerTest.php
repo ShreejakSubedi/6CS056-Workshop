@@ -82,3 +82,30 @@ it('rejects incomplete course data and unsupported values', function () {
 it('returns not found for a missing course', function () {
     $this->get(route('courses.show', 9999))->assertNotFound();
 });
+
+it('searches only courses owned by a regular user', function () {
+    $owner = auth()->user();
+    $otherUser = User::factory()->create();
+
+    Course::factory()->for($owner)->create(['name' => 'Laravel Basics']);
+    Course::factory()->for($otherUser)->create(['name' => 'Laravel Advanced']);
+
+    $this->getJson(route('courses.search', ['search' => 'Laravel']))
+        ->assertOk()
+        ->assertJsonCount(1)
+        ->assertJsonFragment(['name' => 'Laravel Basics'])
+        ->assertJsonMissing(['name' => 'Laravel Advanced']);
+});
+
+it('allows an administrator to search every course', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+    $owner = User::factory()->create();
+
+    Course::factory()->for($owner)->create(['name' => 'Laravel Advanced']);
+    Course::factory()->create(['name' => 'Laravel Testing']);
+
+    $this->actingAs($admin)
+        ->getJson(route('courses.search', ['search' => 'Laravel']))
+        ->assertOk()
+        ->assertJsonCount(2);
+});

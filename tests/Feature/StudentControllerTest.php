@@ -32,7 +32,7 @@ it('handles the complete student lifecycle', function () {
 
     $this->get(route('students.index'))
         ->assertOk()
-        ->assertSeeText('Ada Lovelace');
+        ->assertSee('student-table-body', false);
 
     $this->get(route('students.show', $student))
         ->assertOk()
@@ -100,4 +100,46 @@ it('allows a student to keep their email while updating', function () {
 
 it('returns not found for a missing student', function () {
     $this->get(route('students.show', 9999))->assertNotFound();
+});
+
+it('returns paginated student data', function () {
+    foreach (range(1, 12) as $number) {
+        Student::create([
+            'name' => "Student {$number}",
+            'email' => "student{$number}@example.com",
+            'phone' => "555-{$number}",
+        ]);
+    }
+
+    $this->getJson(route('students.data', ['page' => 1]))
+        ->assertOk()
+        ->assertJsonPath('current_page', 1)
+        ->assertJsonPath('last_page', 2)
+        ->assertJsonCount(10, 'students');
+
+    $this->getJson(route('students.data', ['page' => 2]))
+        ->assertOk()
+        ->assertJsonPath('current_page', 2)
+        ->assertJsonCount(2, 'students');
+});
+
+it('searches and paginates student data', function () {
+    Student::create([
+        'name' => 'John Smith',
+        'email' => 'john@example.com',
+        'phone' => '555-0100',
+    ]);
+    Student::create([
+        'name' => 'Jane Smith',
+        'email' => 'jane@example.com',
+        'phone' => '555-0200',
+    ]);
+
+    $this->getJson(route('students.data', ['search' => 'john', 'page' => 1]))
+        ->assertOk()
+        ->assertJsonPath('current_page', 1)
+        ->assertJsonPath('last_page', 1)
+        ->assertJsonCount(1, 'students')
+        ->assertJsonFragment(['name' => 'John Smith'])
+        ->assertJsonMissing(['name' => 'Jane Smith']);
 });
