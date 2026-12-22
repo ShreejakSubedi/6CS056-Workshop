@@ -3,45 +3,63 @@
 @section('title', 'Create Student')
 
 @section('content')
-    <h1>Create Student</h1>
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">Create Student</h1>
+        <p class="mt-2 text-sm text-slate-600">Add a student to the training institute.</p>
+    </div>
 
     @include('partials.errors')
 
-    <form action="{{ route('students.store') }}" method="POST">
+    <form action="{{ route('students.store') }}" method="POST" class="w-full max-w-2xl space-y-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         @csrf
 
-        <div>
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}">
+        <div class="space-y-1.5">
+            <label for="name" class="block text-sm font-medium text-slate-700">Name</label>
+            <input type="text" id="name" name="name" value="{{ old('name') }}" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200">
+            @error('name')
+                <p class="text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
-        <br>
 
-        <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}">
+        <div class="space-y-1.5">
+            <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200">
+            @error('email')
+                <p class="text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
-        <br>
-        <div>
-            <label for="phone">Phone</label>
-            <input type="text" id="phone" name="phone" value="{{ old('phone') }}">
-        </div>
-        <br>
 
-        <div>
-            <label for="address">Address</label>
-            <textarea id="address" name="address">{{ old('address') }}</textarea>
+        <div class="space-y-1.5">
+            <label for="phone" class="block text-sm font-medium text-slate-700">Phone</label>
+            <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200">
+            @error('phone')
+                <p class="text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
-        <br>
 
-        <div>
-            <label for="date_of_birth">Date of Birth</label>
-            <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}">
+        <div class="space-y-1.5">
+            <label for="address" class="block text-sm font-medium text-slate-700">Address</label>
+            <textarea id="address" name="address" rows="4" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200">{{ old('address') }}</textarea>
+            @error('address')
+                <p class="text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
-        <br>
 
-        <button type="submit">Create Student</button>
+        <div class="space-y-1.5">
+            <label for="date_of_birth" class="block text-sm font-medium text-slate-700">Date of Birth</label>
+            <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200">
+            @error('date_of_birth')
+                <p class="text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+            <button type="submit" class="inline-flex items-center justify-center rounded-md bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">
+                Create Student
+            </button>
+            <a href="{{ route('students.index') }}" class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                Cancel
+            </a>
+        </div>
     </form>
-
-    <br>
-    <a href="{{ route('students.index') }}">Back to Students</a>
 @endsection
